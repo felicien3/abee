@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Post | ABEE</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <img src="images/logo.png" alt="ABEE Logo" class="logo-image" />
+            <div class="logo-text">
+              <h1>ABEE</h1>
+              <p
+                class="logo-subtitle"
+                data-en="Action for the Well-being of the Child"
+                data-fr="Action pour le Bien-Être de l'Enfant"
+                data-kr="Ibikorwa byo Gukomeza Ubuzima bw'Umwana"
+              >
+                Action for the Well-being of the Child
+              </p>
+            </div>
+          </div>
+          <ul class="nav-menu">
+            <li>
+              <a
+                href="index.html#home"
+                class="nav-link"
+                data-en="Home"
+                data-fr="Accueil"
+                data-kr="Ahabanza"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#who-we-are"
+                class="nav-link"
+                data-en="Who We Are"
+                data-fr="Qui nous sommes"
+                data-kr="Turi nde"
+                >Who We Are</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#activities"
+                class="nav-link"
+                data-en="Activities"
+                data-fr="Activités"
+                data-kr="Imirimo"
+                >Activities</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#blogs"
+                class="nav-link"
+                data-en="Blogs"
+                data-fr="Blogs"
+                data-kr="Inyandiko"
+                >Blogs</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#contact"
+                class="nav-link"
+                data-en="Contact"
+                data-fr="Contact"
+                data-kr="Kuvugana"
+                >Contact</a
+              >
+            </li>
+          </ul>
+          <div class="nav-right">
+            <a
+              href="index.html#donate"
+              class="btn-donate"
+              data-en="Donate"
+              data-fr="Faire un don"
+              data-kr="Tanga"
+              >Donate</a
+            >
+            <div class="language-switcher">
+              <button class="lang-btn active" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="fr">FR</button>
+              <button class="lang-btn" data-lang="kr">KR</button>
+            </div>
+            <button
+              class="mode-toggle"
+              id="modeToggle"
+              title="Toggle dark/light mode"
+            >
+              <i class="material-icons">dark_mode</i>
+            </button>
+          </div>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Blog Content Section -->
+    <section class="section blog-detail-section">
+      <div class="container">
+        <div class="blog-detail-content" id="blog-content">
+          <!-- Blog content will be loaded here dynamically -->
+        </div>
+        <div class="blog-back-link">
+          <a
+            href="index.html#blogs"
+            class="btn-primary"
+            data-en="← Back to Blogs"
+            data-fr="← Retour aux blogs"
+            data-kr="← Subira inyandiko"
+            >← Back to Blogs</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>ABEE</h3>
+            <p
+              data-en="Action for the Well-being of the Child - Together, let's give them the keys to the future."
+              data-fr="Action pour le Bien-Être de l'Enfant - Ensemble, donnons-leur les clés de l'avenir."
+              data-kr="Ibikorwa byo Gukomeza Ubuzima bw'Umwana - Hamwe, dufasho ubwoba bw'ejo hazaza."
+            >
+              Action for the Well-being of the Child - Together, let's give them
+              the keys to the future.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4
+              data-en="Quick Links"
+              data-fr="Liens rapides"
+              data-kr="Ihuza vuba"
+            >
+              Quick Links
+            </h4>
+            <ul>
+              <li>
+                <a
+                  href="index.html#who-we-are"
+                  data-en="Who We Are"
+                  data-fr="Qui nous sommes"
+                  data-kr="Turi nde"
+                  >Who We Are</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#activities"
+                  data-en="Activities"
+                  data-fr="Activités"
+                  data-kr="Imirimo"
+                  >Activities</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#blogs"
+                  data-en="Blogs"
+                  data-fr="Blogs"
+                  data-kr="Inyandiko"
+                  >Blogs</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#contact"
+                  data-en="Contact"
+                  data-fr="Contact"
+                  data-kr="Kuvugana"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4
+              data-en="Contact Info"
+              data-fr="Informations de contact"
+              data-kr="Amakuru yo kuvugana"
+            >
+              Contact Info
+            </h4>
+            <ul class="footer-contact">
+              <li>
+                <a href="mailto:info@abee.org"
+                  ><i class="material-icons">email</i> info@abee.org</a
+                >
+              </li>
+              <li>
+                <a href="tel:+25745120936"
+                  ><i class="material-icons">phone</i> +257 45 120 936</a
+                >
+              </li>
+              <li>
+                <a href="https://wa.me/25745120936" target="_blank"
+                  ><i class="fab fa-whatsapp"></i> WhatsApp</a
+                >
+              </li>
+              <li>
+                <i class="material-icons">location_on</i>
+                <span
+                  data-en="Buterere zone, Bujumbura, Burundi"
+                  data-fr="Zone Buterere, Bujumbura, Burundi"
+                  data-kr="Akarere ka Buterere, Bujumbura, Burundi"
+                  >Buterere zone, Bujumbura, Burundi</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4 data-en="Follow Us" data-fr="Suivez-nous" data-kr="Dukurikire">
+              Follow Us
+            </h4>
+            <div class="social-links">
+              <a href="https://facebook.com" class="social-link" target="_blank"
+                ><i class="fab fa-facebook-f"></i> Facebook</a
+              >
+              <a href="https://twitter.com" class="social-link" target="_blank"
+                ><i class="fab fa-twitter"></i> Twitter</a
+              >
+              <a
+                href="https://instagram.com"
+                class="social-link"
+                target="_blank"
+                ><i class="fab fa-instagram"></i> Instagram</a
+              >
+              <a href="https://youtube.com" class="social-link" target="_blank"
+                ><i class="fab fa-youtube"></i> YouTube</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2020 ABEE.
+            <span
+              data-en="All rights reserved."
+              data-fr="Tous droits réservés."
+              data-kr="Uburenganzira bwose burabitswe."
+              >All rights reserved.</span
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/25745120936"
+      class="whatsapp-float"
+      target="_blank"
+      title="Contact us on WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="blog-script.js"></script>
+  </body>
+</html>
