@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery | ABEE</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <img src="images/logo.png" alt="ABEE Logo" class="logo-image" />
+            <div class="logo-text">
+              <h1>ABEE</h1>
+              <p
+                class="logo-subtitle"
+                data-en="Action for the Well-being of the Child"
+                data-fr="Action pour le Bien-Être de l'Enfant"
+                data-kr="Ibikorwa byo Gukomeza Ubuzima bw'Umwana"
+              >
+                Action for the Well-being of the Child
+              </p>
+            </div>
+          </div>
+          <ul class="nav-menu">
+            <li>
+              <a
+                href="index.html#home"
+                class="nav-link"
+                data-en="Home"
+                data-fr="Accueil"
+                data-kr="Ahabanza"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#who-we-are"
+                class="nav-link"
+                data-en="Who We Are"
+                data-fr="Qui nous sommes"
+                data-kr="Turi nde"
+                >Who We Are</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#activities"
+                class="nav-link"
+                data-en="Activities"
+                data-fr="Activités"
+                data-kr="Imirimo"
+                >Activities</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#blogs"
+                class="nav-link"
+                data-en="Blogs"
+                data-fr="Blogs"
+                data-kr="Inyandiko"
+                >Blogs</a
+              >
+            </li>
+            <li>
+              <a
+                href="gallery.html"
+                class="nav-link active"
+                data-en="Gallery"
+                data-fr="Galerie"
+                data-kr="Amafoto"
+                >Gallery</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#contact"
+                class="nav-link"
+                data-en="Contact"
+                data-fr="Contact"
+                data-kr="Kuvugana"
+                >Contact</a
+              >
+            </li>
+          </ul>
+          <div class="nav-right">
+            <a
+              href="#donate"
+              class="btn-donate"
+              data-en="Donate"
+              data-fr="Faire un don"
+              data-kr="Tanga"
+              >Donate</a
+            >
+            <div class="language-switcher">
+              <button class="lang-btn active" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="fr">FR</button>
+              <button class="lang-btn" data-lang="kr">KR</button>
+            </div>
+            <button
+              class="mode-toggle"
+              id="modeToggle"
+              title="Toggle dark/light mode"
+            >
+              <i class="material-icons">dark_mode</i>
+            </button>
+          </div>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Gallery Header -->
+    <section class="gallery-header">
+      <div class="container">
+        <div class="header-content">
+          <h1
+            class="page-title"
+            data-en="Our Gallery"
+            data-fr="Notre Galerie"
+            data-kr="Amafoto Yacu"
+          >
+            Our Gallery
+          </h1>
+          <p
+            class="page-subtitle"
+            data-en="Explore our moments and activities"
+            data-fr="Explorez nos moments et nos activités"
+            data-kr="Tukurikire mu bihe n'ibikorwa byacu"
+          >
+            Explore our moments and activities
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <!-- Filter buttons -->
+        <div class="gallery-filters">
+          <button
+            class="filter-btn active"
+            data-filter="all"
+            data-en="All"
+            data-fr="Tous"
+            data-kr="Byose"
+          >
+            All
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="activities"
+            data-en="Activities"
+            data-fr="Activités"
+            data-kr="Imirimo"
+          >
+            Activities
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="events"
+            data-en="Events"
+            data-fr="Événements"
+            data-kr="Imiryango"
+          >
+            Events
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="community"
+            data-en="Community"
+            data-fr="Communauté"
+            data-kr="Inzira"
+          >
+            Community
+          </button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+          <!-- Image 1 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/image1.jpg" alt="Gallery Image 1" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 2 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/image2.jpg" alt="Gallery Image 2" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 3 -->
+          <div class="gallery-item" data-category="events">
+            <div class="gallery-image-wrapper">
+              <img src="images/image3.jpg" alt="Gallery Image 3" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 4 -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/image4.jpg" alt="Gallery Image 4" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 5 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/image5.jpg" alt="Gallery Image 5" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 6 -->
+          <div class="gallery-item" data-category="events">
+            <div class="gallery-image-wrapper">
+              <img src="images/image6.jpg" alt="Gallery Image 6" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 7 -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/image7.jpg" alt="Gallery Image 7" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 8 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/image8.jpg" alt="Gallery Image 8" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feeding -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/feeding.jpeg" alt="Feeding Activity" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Support -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/support.jpeg" alt="Community Support" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 1 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/img1.jpeg" alt="Gallery Image 1" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 2 -->
+          <div class="gallery-item" data-category="events">
+            <div class="gallery-image-wrapper">
+              <img src="images/img2.jpeg" alt="Gallery Image 2" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 3 -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/img3.jpeg" alt="Gallery Image 3" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 4 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/img4.jpeg" alt="Gallery Image 4" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 5 -->
+          <div class="gallery-item" data-category="events">
+            <div class="gallery-image-wrapper">
+              <img src="images/img5.jpeg" alt="Gallery Image 5" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 6 -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/img6.jpeg" alt="Gallery Image 6" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 7 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/img7.jpeg" alt="Gallery Image 7" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 8 -->
+          <div class="gallery-item" data-category="events">
+            <div class="gallery-image-wrapper">
+              <img src="images/img8.jpeg" alt="Gallery Image 8" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 9 -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/img9.jpeg" alt="Gallery Image 9" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 10 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/img10.jpeg" alt="Gallery Image 10" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 11 -->
+          <div class="gallery-item" data-category="events">
+            <div class="gallery-image-wrapper">
+              <img src="images/img11.jpeg" alt="Gallery Image 11" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 12 -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/img12.jpeg" alt="Gallery Image 12" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 13 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/img13.jpeg" alt="Gallery Image 13" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 14 -->
+          <div class="gallery-item" data-category="events">
+            <div class="gallery-image-wrapper">
+              <img src="images/img14.jpeg" alt="Gallery Image 14" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 15 -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/img15.jpeg" alt="Gallery Image 15" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 16 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/img16.jpeg" alt="Gallery Image 16" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 17 -->
+          <div class="gallery-item" data-category="events">
+            <div class="gallery-image-wrapper">
+              <img src="images/img17.jpeg" alt="Gallery Image 17" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 18 -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/img18.jpeg" alt="Gallery Image 18" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 19 -->
+          <div class="gallery-item" data-category="activities">
+            <div class="gallery-image-wrapper">
+              <img src="images/img19.jpeg" alt="Gallery Image 19" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 20 -->
+          <div class="gallery-item" data-category="events">
+            <div class="gallery-image-wrapper">
+              <img src="images/img20.jpeg" alt="Gallery Image 20" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 21 -->
+          <div class="gallery-item" data-category="community">
+            <div class="gallery-image-wrapper">
+              <img src="images/img21.jpeg" alt="Gallery Image 21" />
+              <div class="gallery-overlay">
+                <button
+                  class="view-btn"
+                  data-en="View"
+                  data-fr="Voir"
+                  data-kr="Reba"
+                >
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox-modal">
+      <div class="lightbox-content">
+        <button class="lightbox-close" id="closeLightbox">&times;</button>
+        <img id="lightboxImage" src="" alt="" />
+        <button class="lightbox-nav lightbox-prev" id="prevImage">
+          &#10094;
+        </button>
+        <button class="lightbox-nav lightbox-next" id="nextImage">
+          &#10095;
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3
+              data-en="About ABEE"
+              data-fr="À propos d'ABEE"
+              data-kr="Nkuko ya ABEE"
+            >
+              About ABEE
+            </h3>
+            <p
+              data-en="We are dedicated to improving the well-being of children through education, healthcare, and community support."
+              data-fr="Nous nous engageons à améliorer le bien-être des enfants par l'éducation, les soins de santé et le soutien communautaire."
+              data-kr="Niyo gukora ibigire uburezi, ubushakashatsi, n'inzira z'inzira byo gutera umutekano."
+            >
+              We are dedicated to improving the well-being of children through
+              education, healthcare, and community support.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3
+              data-en="Quick Links"
+              data-fr="Liens rapides"
+              data-kr="Imibazo Yo Harufatse"
+            >
+              Quick Links
+            </h3>
+            <ul>
+              <li>
+                <a
+                  href="index.html#home"
+                  data-en="Home"
+                  data-fr="Accueil"
+                  data-kr="Ahabanza"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#who-we-are"
+                  data-en="About"
+                  data-fr="À propos"
+                  data-kr="Kubyerekeye"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#contact"
+                  data-en="Contact"
+                  data-fr="Contact"
+                  data-kr="Kuvugana"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a
+                  href="gallery.html"
+                  data-en="Gallery"
+                  data-fr="Galerie"
+                  data-kr="Amafoto"
+                  >Gallery</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3 data-en="Contact" data-fr="Contact" data-kr="Kuvugana">
+              Contact
+            </h3>
+            <p>Email: info@abee.org</p>
+            <p>Phone: +250-000-000</p>
+          </div>
+          <div class="footer-section">
+            <h3 data-en="Follow Us" data-fr="Nous suivre" data-kr="Dukurikire">
+              Follow Us
+            </h3>
+            <div class="social-links">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ABEE. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="gallery-script.js"></script>
+  </body>
+</html>

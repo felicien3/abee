@@ -3,7 +3,7 @@ let currentLang = "en";
 
 // Get all elements with language data attributes
 const langElements = document.querySelectorAll(
-  "[data-en], [data-fr], [data-kr]"
+  "[data-en], [data-fr], [data-kr]",
 );
 
 // Language button elements
@@ -159,7 +159,7 @@ const observer = new IntersectionObserver((entries) => {
 // Observe all cards and sections
 document.addEventListener("DOMContentLoaded", () => {
   const animatedElements = document.querySelectorAll(
-    ".about-card, .activity-card, .development-card, .feature-item, .contact-item, .value-card, .mission-box, .vision-box, .donate-box, .blog-card"
+    ".about-card, .activity-card, .development-card, .feature-item, .contact-item, .value-card, .mission-box, .vision-box, .donate-box, .blog-card",
   );
 
   animatedElements.forEach((el) => {
@@ -336,7 +336,7 @@ function sendEmail(email) {
   };
   const subject = encodeURIComponent(subjects[currentLang] || subjects.en);
   const body = encodeURIComponent(
-    `Hello ABEE team,\n\nI would like to get more information about your organization.\n\nBest regards,`
+    `Hello ABEE team,\n\nI would like to get more information about your organization.\n\nBest regards,`,
   );
 
   window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
@@ -362,7 +362,7 @@ function openWhatsApp(phoneNumber, message = "") {
 
   window.open(
     `https://wa.me/${formattedNumber}?text=${encodedMessage}`,
-    "_blank"
+    "_blank",
   );
 }
 
@@ -405,5 +405,224 @@ window.addEventListener("scroll", () => {
 
   if (hero) {
     hero.style.transform = `translate3d(0, ${rate}px, 0)`;
+  }
+});
+
+// Donation Form Submission
+document.addEventListener("DOMContentLoaded", function () {
+  const donationForm = document.getElementById("donationForm");
+  const donationFormStatus = document.getElementById("donationFormStatus");
+
+  if (donationForm) {
+    // Set today's date as default
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("transactionDate").value = today;
+
+    donationForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      // Get form data
+      const formData = {
+        donorName: document.getElementById("donorName").value,
+        beneficiaryAccount: document.getElementById("beneficiaryAccount").value,
+        senderName: document.getElementById("senderName").value,
+        destinationBank: document.getElementById("destinationBank").value,
+        amount: document.getElementById("amount").value,
+        transactionDate: document.getElementById("transactionDate").value,
+        transactionType: document.getElementById("transactionType").value,
+        email: document.getElementById("email").value,
+        narration: document.getElementById("narration").value,
+        timestamp: new Date().toISOString(),
+      };
+
+      // Format amount with commas
+      const formattedAmount = parseFloat(formData.amount).toLocaleString(
+        "en-US",
+      );
+
+      // Show loading state
+      const submitBtn = donationForm.querySelector(".btn-submit");
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML =
+        '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      submitBtn.disabled = true;
+
+      try {
+        // Send to Node.js backend
+        const response = await fetch("http://localhost:5000/api/donation", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        });
+
+        if (response.ok) {
+          // Show success message with details
+          showDonationStatus("success", {
+            amount: formattedAmount,
+            bank: formData.destinationBank,
+            email: formData.email,
+          });
+          donationForm.reset();
+          // Reset date to today
+          document.getElementById("transactionDate").value = today;
+        } else {
+          throw new Error("Server error");
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        showDonationStatus("error");
+      } finally {
+        // Reset button state
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Format amount input on blur
+    const amountInput = document.getElementById("amount");
+    if (amountInput) {
+      amountInput.addEventListener("blur", function () {
+        if (this.value) {
+          const value = parseFloat(this.value);
+          if (!isNaN(value)) {
+            this.value = value.toFixed(0); // Remove decimals for BIF
+          }
+        }
+      });
+    }
+  }
+
+  // Function to show donation form status
+  function showDonationStatus(type, details = {}) {
+    const successEl = donationFormStatus.querySelector(".status-success");
+    const errorEl = donationFormStatus.querySelector(".status-error");
+
+    if (type === "success") {
+      successEl.style.display = "flex";
+      errorEl.style.display = "none";
+
+      // Update success message with details
+      const successMessage = successEl.querySelector(".status-content p");
+      if (details.amount) {
+        successMessage.innerHTML = `Thank you for your donation of <strong>BIF ${details.amount}</strong> to ABEE. Transaction processed via <strong>${details.bank}</strong>.`;
+      }
+    } else {
+      successEl.style.display = "none";
+      errorEl.style.display = "flex";
+    }
+
+    donationFormStatus.classList.remove("hidden");
+
+    // Scroll to status
+    donationFormStatus.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    // Hide after 15 seconds
+    setTimeout(() => {
+      donationFormStatus.classList.add("hidden");
+    }, 15000);
+  }
+
+  // Handle other bank selection
+  const destinationBank = document.getElementById("destinationBank");
+  if (destinationBank) {
+    destinationBank.addEventListener("change", function () {
+      if (this.value === "other") {
+        // Create input for other bank
+        const otherInput = document.createElement("input");
+        otherInput.type = "text";
+        otherInput.name = "otherBank";
+        otherInput.id = "otherBank";
+        otherInput.placeholder = "Specify bank name";
+        otherInput.className = "form-control";
+        otherInput.style.marginTop = "10px";
+
+        // Check if other input already exists
+        const existingOtherInput = document.getElementById("otherBank");
+        if (!existingOtherInput) {
+          this.parentNode.appendChild(otherInput);
+        }
+      } else {
+        // Remove other input if it exists
+        const existingOtherInput = document.getElementById("otherBank");
+        if (existingOtherInput) {
+          existingOtherInput.remove();
+        }
+      }
+    });
+  }
+
+  // Handle other transaction type
+  const transactionType = document.getElementById("transactionType");
+  if (transactionType) {
+    transactionType.addEventListener("change", function () {
+      if (this.value === "other") {
+        // Create input for other transaction type
+        const otherInput = document.createElement("input");
+        otherInput.type = "text";
+        otherInput.name = "otherTransactionType";
+        otherInput.id = "otherTransactionType";
+        otherInput.placeholder = "Specify transaction type";
+        otherInput.className = "form-control";
+        otherInput.style.marginTop = "10px";
+
+        // Check if other input already exists
+        const existingOtherInput = document.getElementById(
+          "otherTransactionType",
+        );
+        if (!existingOtherInput) {
+          this.parentNode.appendChild(otherInput);
+        }
+      } else {
+        // Remove other input if it exists
+        const existingOtherInput = document.getElementById(
+          "otherTransactionType",
+        );
+        if (existingOtherInput) {
+          existingOtherInput.remove();
+        }
+      }
+    });
+  }
+});
+
+// Fix for select options in dark mode
+document.addEventListener("DOMContentLoaded", function () {
+  // Set date picker to today by default
+  const today = new Date().toISOString().split("T")[0];
+  const dateInput = document.getElementById("transactionDate");
+  if (dateInput) {
+    dateInput.value = today;
+    dateInput.max = today; // Don't allow future dates
+  }
+
+  // Handle select dropdown styling
+  const selects = document.querySelectorAll("select");
+  selects.forEach((select) => {
+    // Update background color on change
+    select.addEventListener("change", function () {
+      this.style.backgroundColor = getComputedStyle(this).backgroundColor;
+    });
+
+    // Set initial background
+    if (document.body.getAttribute("data-theme") === "dark") {
+      select.style.backgroundColor = "rgba(255, 255, 255, 0.05)";
+    }
+  });
+
+  // Monitor theme changes
+  const modeToggle = document.getElementById("modeToggle");
+  if (modeToggle) {
+    modeToggle.addEventListener("click", function () {
+      setTimeout(() => {
+        const isDark = document.body.getAttribute("data-theme") === "dark";
+        selects.forEach((select) => {
+          select.style.backgroundColor = isDark
+            ? "rgba(255, 255, 255, 0.05)"
+            : "";
+        });
+      }, 100);
+    });
   }
 });
