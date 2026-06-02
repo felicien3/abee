@@ -306,18 +306,52 @@ function initContactLinks() {
 
   // WhatsApp links - add animation
   document
-    .querySelectorAll('a[href*="whatsapp.com"], a[href*="wa.me"]')
+    .querySelectorAll(
+      'a[href*="whatsapp.com"], a[href*="wa.me"], .whatsapp-float',
+    )
     .forEach((link) => {
-      if (!link.classList.contains("whatsapp-float")) {
-        link.addEventListener("click", (e) => {
-          // Add click animation
-          link.style.transform = "scale(0.95)";
-          setTimeout(() => {
-            link.style.transform = "";
-          }, 200);
-        });
-      }
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        // Add click animation
+        link.style.transform = "scale(0.95)";
+        setTimeout(() => {
+          link.style.transform = "";
+        }, 200);
+
+        showQuickMessage(getWhatsAppMessage());
+        window.open(link.href, "_blank");
+      });
     });
+}
+
+function getWhatsAppMessage() {
+  const currentLang = localStorage.getItem("preferredLanguage") || "en";
+  const messages = {
+    en: "ABEE supports disadvantaged children in Burundi through education and youth-led community action.",
+    fr: "ABEE soutient les enfants défavorisés au Burundi grâce à l'éducation et à l'action communautaire menée par des jeunes.",
+    kr: "ABEE ifasha abana batishoboye mu Burundi binyuze mu burezi no mu bikorwa by'abato byo gufasha abaturage.",
+  };
+
+  return messages[currentLang] || messages.en;
+}
+
+function showQuickMessage(message) {
+  let toast = document.querySelector(".site-toast");
+
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "site-toast";
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(window.siteToastTimer);
+  window.siteToastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 1800);
 }
 
 // Format phone number for WhatsApp
@@ -351,7 +385,7 @@ function makePhoneCall(phoneNumber) {
 function openWhatsApp(phoneNumber, message = "") {
   const currentLang = localStorage.getItem("preferredLanguage") || "en";
   const defaultMessages = {
-    en: "Hello ABEE team, I would like to get more information about your organization.",
+    en: "Hello ABEE team, I learned that ABEE was founded in 2012 by graduates from SOS High School, Lycée du Saint Esprit, Lycée Vugizo, and the International School of Bujumbura. I would like to know more about your mission to support the education of disadvantaged children in Burundi.",
     fr: "Bonjour équipe ABEE, je souhaiterais obtenir plus d'informations sur votre organisation.",
     kr: "Muraho itsinda rya ABEE, ndashaka kumenya byinshi kuri ishyirahamwe ryanyu.",
   };
@@ -397,17 +431,6 @@ function initScrollAnimations() {
   }
 }
 
-// Parallax effect for hero section
-window.addEventListener("scroll", () => {
-  const hero = document.querySelector(".hero");
-  const scrolled = window.pageYOffset;
-  const rate = scrolled * -0.5;
-
-  if (hero) {
-    hero.style.transform = `translate3d(0, ${rate}px, 0)`;
-  }
-});
-
 // Donation Form Submission
 document.addEventListener("DOMContentLoaded", function () {
   const donationForm = document.getElementById("donationForm");
@@ -449,7 +472,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       try {
         // Send to Node.js backend
-        const response = await fetch("http://localhost:5000/api/donation", {
+        const response = await fetch("/api/donation", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
