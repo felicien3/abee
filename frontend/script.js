@@ -3,7 +3,7 @@ let currentLang = "en";
 
 // Get all elements with language data attributes
 const langElements = document.querySelectorAll(
-  "[data-en], [data-fr], [data-kr]",
+  "[data-en], [data-fr]",
 );
 
 // Language button elements
@@ -127,7 +127,7 @@ function setLanguage(lang) {
   });
 
   // Update HTML lang attribute
-  document.documentElement.lang = lang === "kr" ? "rn" : lang;
+  document.documentElement.lang = lang;
 
   // Save language preference to localStorage
   localStorage.setItem("preferredLanguage", lang);
@@ -136,7 +136,7 @@ function setLanguage(lang) {
 // Load saved language preference
 window.addEventListener("DOMContentLoaded", () => {
   const savedLang = localStorage.getItem("preferredLanguage");
-  if (savedLang && ["en", "fr", "kr"].includes(savedLang)) {
+  if (savedLang && ["en", "fr"].includes(savedLang)) {
     setLanguage(savedLang);
   }
 });
@@ -186,7 +186,6 @@ function handleDonate() {
   const messages = {
     en: "Thank you for your interest in supporting ABEE! Please contact us for donation information.",
     fr: "Merci de votre intérêt à soutenir ABEE! Veuillez nous contacter pour les informations de don.",
-    kr: "Murakoze kwifuza gufasha ABEE! Nyamuneka tuvugane kugira ubwoba bw'umusanzu.",
   };
 
   alert(messages[currentLang] || messages.en);
@@ -330,7 +329,6 @@ function getWhatsAppMessage() {
   const messages = {
     en: "ABEE supports disadvantaged children in Burundi through education and youth-led community action.",
     fr: "ABEE soutient les enfants défavorisés au Burundi grâce à l'éducation et à l'action communautaire menée par des jeunes.",
-    kr: "ABEE ifasha abana batishoboye mu Burundi binyuze mu burezi no mu bikorwa by'abato byo gufasha abaturage.",
   };
 
   return messages[currentLang] || messages.en;
@@ -366,7 +364,6 @@ function sendEmail(email) {
   const subjects = {
     en: "Inquiry about ABEE",
     fr: "Demande de renseignements sur ABEE",
-    kr: "Kubaza kuri ABEE",
   };
   const subject = encodeURIComponent(subjects[currentLang] || subjects.en);
   const body = encodeURIComponent(
@@ -387,7 +384,6 @@ function openWhatsApp(phoneNumber, message = "") {
   const defaultMessages = {
     en: "Hello ABEE team, I learned that ABEE was founded in 2012 by graduates from SOS High School, Lycée du Saint Esprit, Lycée Vugizo, and the International School of Bujumbura. I would like to know more about your mission to support the education of disadvantaged children in Burundi.",
     fr: "Bonjour équipe ABEE, je souhaiterais obtenir plus d'informations sur votre organisation.",
-    kr: "Muraho itsinda rya ABEE, ndashaka kumenya byinshi kuri ishyirahamwe ryanyu.",
   };
 
   const text = message || defaultMessages[currentLang] || defaultMessages.en;

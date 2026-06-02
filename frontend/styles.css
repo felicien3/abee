@@ -152,6 +152,7 @@ body {
   display: flex;
   list-style: none;
   gap: 2rem;
+  margin-left: 3.5rem;
 }
 
 .nav-link {
@@ -2157,6 +2158,7 @@ body {
     box-shadow: var(--shadow);
     padding: 1.5rem 0;
     gap: 0;
+    margin-left: 0;
   }
 
   .nav-menu.active {
@@ -2322,6 +2324,7 @@ body {
   .nav-menu {
     top: 55px;
     padding: 1rem 0;
+    margin-left: 0;
   }
 
   .nav-link {
